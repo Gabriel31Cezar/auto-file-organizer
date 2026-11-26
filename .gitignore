@@ -234,3 +234,9 @@ dist/
 
 # Configurações do PyCharm
 .idea/
+.venv/
+pasta_teste/
+pasta_teste_exif/
+dist/
+build/
+__pycache__/
