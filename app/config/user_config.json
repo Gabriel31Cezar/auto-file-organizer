@@ -67,6 +67,24 @@
             ".msi",
             ".bat",
             ".cmd"
+        ],
+        "Codigo": [
+            ".py",
+            ".js",
+            ".ts",
+            ".html",
+            ".css",
+            ".java",
+            ".sql",
+            ".json",
+            ".xml"
         ]
-    }
+    },
+    "project_mode": "ignore",
+    "active_layers": [
+        "categoria",
+        "ano",
+        "mes"
+    ],
+    "custom_rules": {}
 }

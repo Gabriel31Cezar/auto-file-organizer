@@ -1,21 +1,25 @@
-import os
-import customtkinter
 import PyInstaller.__main__
+from pathlib import Path
 
-# Obtém o caminho do pacote CustomTkinter de forma segura para o analisador de tipos
-ctk_file = customtkinter.__file__ or ""
-ctk_path = os.path.dirname(ctk_file)
 
-# Define os argumentos de compilação do PyInstaller
-args = [
-    "main.py",  # Ficheiro principal de entrada
-    "--name=AutoFileOrganizer",  # Nome do executável final
-    "--onefile",  # Empacota tudo num único ficheiro .exe
-    "--noconsole",  # Esconde a janela preta do terminal ao abrir a aplicação
-    f"--add-data={ctk_path};customtkinter/",  # Inclui os temas visuais do CustomTkinter
-    "--clean",  # Limpa o cache de compilações anteriores
-]
+def build_executable() -> None:
+    icon_path = Path("assets/icon.ico")
+    if not icon_path.exists():
+        raise FileNotFoundError("Execute create_icon.py antes de compilar para gerar assets/icon.ico.")
 
-print("A iniciar o processo de compilação do executável .exe...")
-PyInstaller.__main__.run(args)
-print("\nCompilação concluída com sucesso! Verifique a pasta 'dist/'.")
+    PyInstaller.__main__.run([
+        "main.py",
+        "--name=AutoFileOrganizer-v4.0.0",
+        "--onefile",
+        "--windowed",
+        f"--icon={icon_path}",
+        "--add-data=assets;assets",
+        "--collect-all=customtkinter",
+        "--clean",
+        "--noconfirm",
+    ])
+    print("Compilação da v4.0.0 concluída com sucesso!")
+
+
+if __name__ == "__main__":
+    build_executable()
